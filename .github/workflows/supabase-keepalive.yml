@@ -4,7 +4,9 @@ on:
   schedule:
     # Supabase Free projects may pause after 7 days of low database activity.
     # Run four lightweight, read-only queries per day.
-    - cron: "17 */6 * * *"
+    # Public repositories disable schedules after 60 days without repository activity.
+    # Renew the schedule when GitHub sends an inactivity warning.
+    - cron: "23 */6 * * *"
   workflow_dispatch:
 
 permissions:
